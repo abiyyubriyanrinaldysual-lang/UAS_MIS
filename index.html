@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Frame — Staff & Owner Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="loginPage">
+    <div class="login-wrap">
+        <div class="brand">
+            <div class="brand-logo">🏠</div>
+            <h1>House of Frame</h1>
+            <p>Staff & Owner Management System</p>
+        </div>
+
+        <div class="card" id="loginCard">
+            <div class="role-tabs">
+                <button class="role-tab active" id="tabStaff" onclick="switchRole('staff')">👤 Staff</button>
+                <button class="role-tab" id="tabOwner" onclick="switchRole('owner')">👑 Owner</button>
+            </div>
+
+            <div class="form-title" id="formTitle">
+                Login Staff <span class="role-badge badge-staff">Staff</span>
+            </div>
+            <div class="form-subtitle" id="formSubtitle">Masuk ke akun staff Anda</div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <div id="loginError" class="login-error" style="display:none;"></div>
+                <button type="submit" class="btn-login" id="btnLogin">Masuk sebagai Staff</button>
+            </form>
+
+            <div class="login-hint">
+                <strong>Demo akun:</strong>
+                <span>Owner: owner / owner123</span>
+                <span>Staff Kopikudu: staff1 / staff123</span>
+                <span>Staff Kinisocialhouse: staff2 / staff123</span>
+            </div>
+        </div>
+
+        <div class="footer-text">&copy; 2026 Frame of House. All rights reserved.</div>
+    </div>
+</div>
+
+<!-- ==================== DASHBOARD PAGE ==================== -->
+<div id="dashboardPage" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="sidebar-logo">🏠</span>
+            <div>
+                <div class="sidebar-title">House of Frame</div>
+                <div class="sidebar-sub">Management System</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Operasional</div>
+            <a class="nav-item" onclick="showPage('queue')" id="navQueue">
+                <span class="nav-icon">🎫</span> Monitor Antrian
+            </a>
+            <a class="nav-item" onclick="showPage('inventory')" id="navInventory">
+                <span class="nav-icon">📦</span> Inventaris
+            </a>
+            <a class="nav-item" onclick="showPage('categories')" id="navCategories">
+                <span class="nav-icon">🏷️</span> Kategori
+            </a>
+
+            <div class="nav-section-label owner-only" id="navOwnerLabel" style="display:none;">Owner</div>
+            <a class="nav-item owner-only" onclick="showPage('analytics')" id="navAnalytics" style="display:none;">
+                <span class="nav-icon">📊</span> Trouble Analytics
+            </a>
+
+            <div class="nav-section-label owner-only" id="navBranchLabel" style="display:none;">Cabang</div>
+            <a class="nav-item owner-only" onclick="switchBranch('kopikudu')" id="navKopikudu" style="display:none;">
+                <span class="nav-icon">☕</span> Kopikudu
+            </a>
+            <a class="nav-item owner-only" onclick="switchBranch('kinisocialhouse')" id="navKini" style="display:none;">
+                <span class="nav-icon">🏡</span> Kinisocialhouse
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info" id="sidebarUser"></div>
+            <div class="api-status" id="sidebarApiStatus"></div>
+            <button class="btn-logout" onclick="handleLogout()">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="topbar-title" id="topbarTitle">Monitor Antrian</div>
+            <div class="topbar-right">
+                <span class="api-dot" id="topbarApiDot" title="Status API"></span>
+                <span class="branch-badge" id="topbarBranch"></span>
+                <span class="user-badge" id="topbarUser"></span>
+            </div>
+        </header>
+
+        <!-- ===== QUEUE MONITORING PAGE ===== -->
+        <section class="page-content" id="pageQueue" style="display:none;">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Monitor Antrian</h2>
+                    <p class="page-desc" id="queuePageDesc"></p>
+                </div>
+                <div class="page-header-actions">
+                    <span class="last-sync" id="lastSync">—</span>
+                    <button class="btn-secondary btn-sm" onclick="fetchQueues()">↻ Refresh</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid" id="queueStatsGrid"></div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="qSearchInput" placeholder="🔍 Nama / Nomor antrian..." oninput="renderQueueTable()">
+                <input type="date" class="filter-select" id="qFilterDate" onchange="renderQueueTable()">
+                <select class="filter-select" id="qFilterBranch" onchange="renderQueueTable()">
+                    <option value="">Semua Cabang</option>
+                    <option value="kopikudu">Kopikudu</option>
+                    <option value="kinisocialhouse">Kinisocialhouse</option>
+                </select>
+                <select class="filter-select" id="qFilterStatus" onchange="renderQueueTable()">
+                    <option value="">Semua Status</option>
+                    <option value="waiting">Waiting</option>
+                    <option value="serving">Serving</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <!-- Error banner -->
+            <div class="api-error-banner" id="queueErrorBanner" style="display:none;"></div>
+
+            <!-- Table -->
+            <div class="table-wrap">
+                <table class="inv-table">
+                    <thead>
+                        <tr>
+                            <th>No. Antrian</th>
+                            <th>Nama Customer</th>
+                            <th>Email</th>
+                            <th>Cabang</th>
+                            <th>Tanggal</th>
+                            <th>Jam Daftar</th>
+                            <th>Status</th>
+                            <th>Trouble</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queueBody"></tbody>
+                </table>
+                <div class="table-empty" id="queueEmpty" style="display:none;">Tidak ada data antrian.</div>
+                <div class="table-loading" id="queueLoading">Memuat data dari database...</div>
+            </div>
+        </section>
+
+        <!-- ===== INVENTORY PAGE ===== -->
+        <section class="page-content" id="pageInventory" style="display:none;">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Inventaris</h2>
+                    <p class="page-desc" id="inventoryBranchLabel"></p>
+                </div>
+                <button class="btn-primary" onclick="openItemModal()">+ Tambah Item</button>
+            </div>
+
+            <div class="stats-grid" id="invStatsGrid"></div>
+
+            <div class="filter-bar">
+                <input type="text" class="filter-input" id="searchInput" placeholder="🔍 Cari nama item..." oninput="renderInventory()">
+                <select class="filter-select" id="filterCategory" onchange="renderInventory()">
+                    <option value="">Semua Kategori</option>
+                </select>
+                <select class="filter-select" id="filterBranchTable" onchange="renderInventory()" style="display:none;">
+                    <option value="">Semua Cabang</option>
+                    <option value="kopikudu">Kopikudu</option>
+                    <option value="kinisocialhouse">Kinisocialhouse</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table class="inv-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nama Item</th>
+                            <th>Kategori</th>
+                            <th>Jumlah</th>
+                            <th>Satuan</th>
+                            <th>Cabang</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryBody"></tbody>
+                </table>
+                <div class="table-empty" id="tableEmpty" style="display:none;">Tidak ada item ditemukan.</div>
+            </div>
+        </section>
+
+        <!-- ===== CATEGORIES PAGE ===== -->
+        <section class="page-content" id="pageCategories" style="display:none;">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Kelola Kategori</h2>
+                    <p class="page-desc">Tambah, edit, atau hapus kategori item inventaris</p>
+                </div>
+                <button class="btn-primary" onclick="openCategoryModal()">+ Tambah Kategori</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="inv-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nama Kategori</th>
+                            <th>Jumlah Item</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryBody"></tbody>
+                </table>
+                <div class="table-empty" id="catEmpty" style="display:none;">Belum ada kategori.</div>
+            </div>
+        </section>
+
+        <!-- ===== ANALYTICS PAGE (Owner only) ===== -->
+        <section class="page-content" id="pageAnalytics" style="display:none;">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Trouble Analytics</h2>
+                    <p class="page-desc">Analisis berbasis data aktual dari SQLite</p>
+                </div>
+                <div class="page-header-actions">
+                    <input type="date" class="filter-select" id="analyticsFrom">
+                    <span style="color:var(--muted); font-size:12px;">s/d</span>
+                    <input type="date" class="filter-select" id="analyticsTo">
+                    <button class="btn-primary btn-sm" onclick="fetchAnalytics()">Tampilkan</button>
+                </div>
+            </div>
+
+            <div class="api-error-banner" id="analyticsErrorBanner" style="display:none;"></div>
+
+            <div class="stats-grid" id="analyticsStatsGrid"></div>
+
+            <div class="analytics-grid" id="analyticsGrid"></div>
+        </section>
+
+    </div><!-- end main-wrap -->
+</div><!-- end dashboardPage -->
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Item Modal -->
+<div class="modal-overlay" id="itemModalOverlay" onclick="closeItemModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="itemModalTitle">Tambah Item</h3>
+            <button class="modal-close" onclick="closeItemModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="itemId">
+            <div class="form-group">
+                <label>Nama Item</label>
+                <input type="text" id="itemName" placeholder="Contoh: Kopi Arabica">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" id="itemQty" placeholder="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Satuan</label>
+                    <input type="text" id="itemUnit" placeholder="kg / pcs / liter">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="itemCategory">
+                    <option value="">Pilih kategori...</option>
+                </select>
+            </div>
+            <div class="form-group" id="itemBranchGroup">
+                <label>Cabang</label>
+                <select id="itemBranch">
+                    <option value="kopikudu">Kopikudu</option>
+                    <option value="kinisocialhouse">Kinisocialhouse</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeItemModal()">Batal</button>
+            <button class="btn-primary" onclick="saveItem()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Category Modal -->
+<div class="modal-overlay" id="catModalOverlay" onclick="closeCategoryModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="catModalTitle">Tambah Kategori</h3>
+            <button class="modal-close" onclick="closeCategoryModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="catId">
+            <div class="form-group">
+                <label>Nama Kategori</label>
+                <input type="text" id="catName" placeholder="Contoh: Bahan Baku">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeCategoryModal()">Batal</button>
+            <button class="btn-primary" onclick="saveCategory()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Status Modal -->
+<div class="modal-overlay" id="statusModalOverlay" onclick="closeStatusModal()">
+    <div class="modal modal-sm" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Ubah Status Antrian</h3>
+            <button class="modal-close" onclick="closeStatusModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="statusModalInfo" class="modal-info-box"></div>
+            <div class="form-group" style="margin-top:14px;">
+                <label>Status Baru</label>
+                <select id="statusSelect">
+                    <option value="waiting">⏳ Waiting</option>
+                    <option value="serving">🔵 Serving</option>
+                    <option value="completed">✅ Completed</option>
+                    <option value="cancelled">❌ Cancelled</option>
+                </select>
+            </div>
+            <div class="api-error-banner" id="statusError" style="display:none;margin-top:10px;"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeStatusModal()">Batal</button>
+            <button class="btn-primary" id="confirmStatusBtn" onclick="executeStatusChange()">Simpan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Trouble Report Modal -->
+<div class="modal-overlay" id="troubleModalOverlay" onclick="closeTroubleModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Report Trouble</h3>
+            <button class="modal-close" onclick="closeTroubleModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-info-box" id="troubleCustomerInfo"></div>
+            <div class="form-group" style="margin-top:14px;">
+                <label>Kategori Trouble</label>
+                <select id="troubleCategory">
+                    <option value="">Pilih kategori...</option>
+                    <option value="Printer">🖨️ Printer</option>
+                    <option value="Kamera">📷 Kamera</option>
+                    <option value="Kertas">📄 Kertas</option>
+                    <option value="Tinta">🖊️ Tinta</option>
+                    <option value="Software/System">💻 Software/System</option>
+                    <option value="Lainnya">⚙️ Lainnya</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Deskripsi Trouble</label>
+                <textarea id="troubleDesc" rows="3" placeholder="Jelaskan trouble yang terjadi..." style="width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;color:var(--text);background:var(--bg);resize:vertical;outline:none;"></textarea>
+            </div>
+            <div class="api-error-banner" id="troubleError" style="display:none;margin-top:10px;"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeTroubleModal()">Batal</button>
+            <button class="btn-danger" id="confirmTroubleBtn" onclick="submitTrouble()">Laporkan Trouble</button>
+        </div>
+    </div>
+</div>
+
+<!-- Trouble Detail Modal -->
+<div class="modal-overlay" id="troubleDetailOverlay" onclick="closeTroubleDetail()">
+    <div class="modal modal-lg" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Detail & Histori Trouble</h3>
+            <button class="modal-close" onclick="closeTroubleDetail()">✕</button>
+        </div>
+        <div class="modal-body" id="troubleDetailBody">
+            Memuat...
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeTroubleDetail()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModalOverlay">
+    <div class="modal modal-sm" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Konfirmasi Hapus</h3>
+            <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <p id="deleteMsg">Yakin ingin menghapus item ini?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeDeleteModal()">Batal</button>
+            <button class="btn-danger" id="confirmDeleteBtn">Hapus</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
