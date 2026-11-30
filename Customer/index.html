@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frame of House — Premium self-photo booth di Medan, Indonesia. Dapatkan nomor antrian, temukan inspirasi pose, dan ciptakan foto terbaik kamu.">
+  <meta name="theme-color" content="#3D1B0F">
+  <meta property="og:title" content="Frame of House — Self Photo Booth Medan">
+  <meta property="og:description" content="Your moments, your poses, your own little photo story.">
+  <meta property="og:type" content="website">
+
+  <title>House of Frame — Self Photo Booth Medan</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/css/main.css">
+</head>
+
+<body>
+
+<!-- ============================================================
+     PAGE LOADER
+     ============================================================ -->
+<div id="page-loader" class="loader" aria-hidden="true">
+  <div class="loader-logo font-display">House of Frame</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header id="main-nav" class="nav" role="banner">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="#home" class="logo" aria-label="Frame of House — Beranda">
+      <div class="logo-mark" aria-hidden="true">FH</div>
+      <div class="logo-text">
+        Frame of House
+        <span class="logo-sub">Self Photo Booth · Medan</span>
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#home"         class="nav-link">Home</a>
+      <a href="#queue"        class="nav-link">Get Queue</a>
+      <a href="#inspirations" class="nav-link">Inspirations</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+      <a href="#about"        class="nav-link">About</a>
+      <a href="#queue"        class="nav-link cta">📸 Get Queue</a>
+    </nav>
+
+    <!-- Mobile burger -->
+    <button id="nav-burger" class="nav-burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <nav id="nav-drawer" class="nav-drawer" aria-label="Navigasi mobile">
+    <a href="#home"         class="nav-drawer-link">Home</a>
+    <a href="#queue"        class="nav-drawer-link">Get Queue Number</a>
+    <a href="#inspirations" class="nav-drawer-link">Photo Inspirations</a>
+    <a href="#testimonials" class="nav-drawer-link">Customer Reviews</a>
+    <a href="#about"        class="nav-drawer-link">About Us</a>
+    <a href="#queue"        class="nav-drawer-cta">📸 Get My Queue Number</a>
+  </nav>
+</header>
+
+
+<main>
+
+<!-- ============================================================
+     ① HERO
+     ============================================================ -->
+<section id="home" class="hero" aria-labelledby="hero-h1">
+
+  <!-- Background glow -->
+  <div class="hero-bg-glow" aria-hidden="true"></div>
+
+  <!-- Left — copy -->
+  <div class="hero-left">
+    <div class="hero-eyebrow">Self Photo Booth · Medan, Indonesia</div>
+
+    <h1 id="hero-h1" class="hero-h1 font-display">
+      Your moments,<br>
+      <em>your poses,</em><br>
+      your photo story.
+    </h1>
+
+    <p class="hero-sub">
+      Step into Frame of House — where every click tells something beautiful about you. Reserve your spot, discover pose ideas, and create photos you'll love forever.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#queue" class="btn btn-primary btn-lg">
+        <span>📸</span> Get My Queue Number
+      </a>
+      <a href="#inspirations" class="btn btn-outline btn-lg">
+        Explore Inspirations
+      </a>
+    </div>
+
+    <div class="hero-locations" aria-label="Lokasi kami">
+      <span class="hero-loc-label">Locations</span>
+      <span class="hero-loc"><span class="hero-dot" aria-hidden="true"></span>Kopikudu, Medan Baru</span>
+      <span class="hero-loc"><span class="hero-dot" aria-hidden="true"></span>Kinisocialhouse, Medan Sunggal</span>
+    </div>
+  </div>
+
+  <!-- Right — photo collage (desktop only) -->
+  <div class="hero-right" aria-hidden="true">
+    <div class="hero-grid">
+      <div class="hero-tile" style="background:#E8D5C4;">📸<span class="tile-label">Solo</span></div>
+      <div class="hero-tile" style="background:#D4C4B8;">🌸<span class="tile-label">Cute</span></div>
+      <div class="hero-tile" style="background:#C8B8A8;">✨<span class="tile-label">Minimal</span></div>
+      <div class="hero-tile" style="background:#E0D0C0;">🎞<span class="tile-label">Vintage</span></div>
+      <div class="hero-tile" style="background:#DDD0C4;">👭<span class="tile-label">Bestie</span></div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ② QUEUE REGISTRATION
+     ============================================================ -->
+<section id="queue" class="queue-sec" aria-labelledby="queue-heading">
+  <div class="wrap">
+
+    <div class="sec-header" data-anim>
+      <div class="eyebrow">Step In</div>
+      <h2 id="queue-heading" class="sec-title font-display">Get Your Queue Number</h2>
+      <p class="sec-desc">Daftarkan namamu, pilih cabang, dan dapatkan nomor antrian yang tersimpan langsung ke database lokal kami.</p>
+    </div>
+
+    <div class="q-card" data-anim>
+
+      <!-- ---- REGISTRATION FORM ---- -->
+      <form id="queue-form" novalidate aria-label="Form pendaftaran antrian">
+
+        <div class="f-group">
+          <label class="f-label" for="q-name">Nama Lengkap</label>
+          <input type="text"  id="q-name"   class="f-input" placeholder="e.g. Alya Rahmawati"
+            autocomplete="name" maxlength="80" required aria-required="true" aria-describedby="q-name-err">
+          <div class="f-err" id="q-name-err" role="alert"></div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="q-email">Alamat Email</label>
+          <input type="email" id="q-email" class="f-input" placeholder="kamu@email.com"
+            autocomplete="email" required aria-required="true" aria-describedby="q-email-err">
+          <div class="f-err" id="q-email-err" role="alert"></div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="q-branch">Pilih Cabang</label>
+          <select id="q-branch" class="f-select" required aria-required="true" aria-describedby="q-branch-err">
+            <option value="">— Pilih lokasi —</option>
+            <option value="kopikudu">Kopikudu, Medan Baru</option>
+            <option value="kinisocialhouse">Kinisocialhouse, Medan Sunggal</option>
+          </select>
+          <div class="f-err" id="q-branch-err" role="alert"></div>
+        </div>
+
+        <button type="submit" id="q-submit" class="q-submit" aria-live="polite">
+          <span class="spin" aria-hidden="true"></span>
+          <span class="btn-text">Dapatkan Nomor Antrian</span>
+        </button>
+
+        <p style="text-align:center;font-size:12px;color:rgba(243,236,231,.3);margin-top:12px;line-height:1.5;">
+          Informasi kamu bersifat privat dan hanya digunakan untuk keperluan antrian.
+        </p>
+      </form>
+
+      <!-- ---- CONFIRMATION (shown after submit) ---- -->
+      <div id="q-confirm" class="q-confirm" role="region" aria-live="polite" aria-label="Konfirmasi antrian">
+
+        <div class="filmstrip" style="color:rgba(243,236,231,.8);margin-bottom:4px;">
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:12px;padding:0 8px;opacity:.5;letter-spacing:.1em;">FRAME OF HOUSE</span>
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        </div>
+
+        <div class="q-num-wrap">
+          <div class="q-num-label">Nomor Antrian Kamu</div>
+          <div class="q-num-val font-display" id="conf-num">—</div>
+          <div class="q-num-unit">at Frame of House</div>
+        </div>
+
+        <div class="q-info-grid">
+          <div class="q-info-cell">
+            <div class="q-info-cell-label">Nama</div>
+            <div class="q-info-cell-val" id="conf-name">—</div>
+          </div>
+          <div class="q-info-cell">
+            <div class="q-info-cell-label">Cabang</div>
+            <div class="q-info-cell-val" id="conf-branch">—</div>
+          </div>
+          <div class="q-info-cell" style="grid-column:1/-1">
+            <div class="q-info-cell-label">Waktu Registrasi</div>
+            <div class="q-info-cell-val" id="conf-time">—</div>
+          </div>
+          <div class="q-info-cell" style="grid-column:1/-1">
+            <div class="q-info-cell-label">Status</div>
+            <div class="q-info-cell-val" id="conf-status" style="color:#86efac;">Waiting</div>
+          </div>
+        </div>
+
+        <div id="conf-email" class="q-email-badge">
+          <span>✉</span> Menyiapkan konfirmasi email…
+        </div>
+
+        <p class="q-hint">
+          Tunjukkan nomor ini saat kamu tiba. Sambil menunggu, yuk jelajahi galeri inspirasi pose di bawah! 🌸
+        </p>
+
+        <div class="q-actions">
+          <a href="#inspirations" class="q-browse-btn">✦ Lihat Inspirasi Foto</a>
+
+          <!-- Personal session actions -->
+          <div class="q-personal-actions" id="q-personal-actions">
+            <div class="q-pa-label">Aksi Sesi Kamu</div>
+            <div class="q-pa-buttons">
+              <button class="q-pa-btn q-pa-complete" id="q-pa-complete">
+                <span class="q-pa-icon">✓</span>
+                <span>Sesi Selesai</span>
+              </button>
+              <button class="q-pa-btn q-pa-cancel" id="q-pa-cancel">
+                <span class="q-pa-icon">✕</span>
+                <span>Batalkan</span>
+              </button>
+              <button class="q-pa-btn q-pa-trouble" id="q-pa-trouble">
+                <span class="q-pa-icon">⚠</span>
+                <span>Laporkan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Shown when session is ended -->
+          <div class="q-ended-state" id="q-ended-state" style="display:none;">
+            <div class="q-ended-icon" id="q-ended-icon">✓</div>
+            <div class="q-ended-msg"  id="q-ended-msg">Sesi selesai</div>
+            <div class="q-ended-dur"  id="q-ended-dur"></div>
+          </div>
+
+          <button onclick="qReset()" class="q-new-btn" aria-label="Daftar ulang">
+            Daftar dengan akun berbeda
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /.q-card -->
+  </div><!-- /.wrap -->
+</section>
+
+
+<!-- ============================================================
+     ③ PHOTO INSPIRATIONS
+     ============================================================ -->
+<section id="inspirations" class="inspo-sec" aria-labelledby="inspo-heading">
+  <div class="wrap">
+
+    <div class="sec-header" data-anim>
+      <div class="eyebrow">Get Inspired</div>
+      <h2 id="inspo-heading" class="sec-title font-display">Photo Inspirations</h2>
+      <p class="sec-desc">Temukan inspirasi pose dan gaya favoritmu dari sesi foto di Frame of House.</p>
+    </div>
+
+    <!-- Category pills -->
+    <div class="filter-bar" role="group" aria-label="Filter kategori" data-anim>
+      <button class="pill active" data-category="All"            aria-pressed="true">All</button>
+      <button class="pill"        data-category="Solo"           aria-pressed="false">Solo</button>
+      <button class="pill"        data-category="Bestie"         aria-pressed="false">Bestie</button>
+      <button class="pill"        data-category="Couple"         aria-pressed="false">Couple</button>
+      <button class="pill"        data-category="Cute"           aria-pressed="false">🌸 Cute</button>
+      <button class="pill"        data-category="Vintage"        aria-pressed="false">🎞 Vintage</button>
+      <button class="pill"        data-category="Fun &amp; Goofy" aria-pressed="false">🎉 Fun &amp; Goofy</button>
+      <button class="pill"        data-category="Elegant"        aria-pressed="false">✦ Elegant</button>
+      <button class="pill"        data-category="Minimalist"     aria-pressed="false">Minimalist</button>
+      <button class="pill"        data-category="Korean-inspired" aria-pressed="false">🇰🇷 Korean</button>
+    </div>
+
+    <!-- Branch filter -->
+    <div class="branch-row" data-anim>
+      <span class="branch-label">Cabang:</span>
+      <button class="pill active" data-branch="all"             aria-pressed="true"  style="font-size:12px;padding:7px 14px;">Semua</button>
+      <button class="pill"        data-branch="kopikudu"        aria-pressed="false" style="font-size:12px;padding:7px 14px;">Kopikudu</button>
+      <button class="pill"        data-branch="kinisocialhouse" aria-pressed="false" style="font-size:12px;padding:7px 14px;">Kinisocialhouse</button>
+    </div>
+
+    <!-- Masonry grid -->
+    <div id="masonry-grid" class="masonry" role="list" aria-label="Galeri inspirasi foto">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Load more -->
+    <div id="load-more-wrap" class="load-more" style="display:none;">
+      <button id="load-more-btn" class="load-more-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Lihat Lebih Banyak
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ④ TESTIMONIALS
+     ============================================================ -->
+<section id="testimonials" class="testi-sec" aria-labelledby="testi-heading">
+  <div class="wrap">
+    <div class="sec-header" data-anim>
+      <div class="eyebrow">Loved By Many</div>
+      <h2 id="testi-heading" class="sec-title font-display">Kata Pelanggan Kami</h2>
+      <p class="sec-desc">Cerita nyata dari momen-momen indah yang tertangkap di Frame of House.</p>
+    </div>
+  </div>
+
+  <div class="testi-scroller">
+    <div id="testi-track" class="testi-track" role="list" aria-label="Testimoni pelanggan">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <div class="testi-controls">
+    <button id="testi-prev" class="testi-btn" aria-label="Testimoni sebelumnya">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div id="testi-dots" class="testi-dots" role="tablist"></div>
+    <button id="testi-next" class="testi-btn" aria-label="Testimoni berikutnya">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ⑤ ABOUT
+     ============================================================ -->
+<section id="about" class="about-sec" aria-labelledby="about-heading">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <!-- Photo collage (desktop) -->
+      <div class="about-photos" data-anim aria-hidden="true">
+        <div class="photo-main">
+          <span class="photo-main-emoji">📸</span>
+          <span class="photo-main-label">Frame of House</span>
+        </div>
+        <div class="photo-sec-img">✨</div>
+        <div class="about-badge">
+          <div class="badge-num font-display">2+</div>
+          <div class="badge-label">Locations<br>in Medan</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div data-anim>
+        <div class="eyebrow" style="justify-content:flex-start;">Our Story</div>
+        <h2 id="about-heading" class="about-h2 font-display">
+          A space where<br>
+          <em>every photo</em><br>
+          feels like art.
+        </h2>
+
+        <p class="about-p">Frame of House adalah studio self-photo booth premium yang lahir di Medan, Indonesia. Kami percaya foto bukan sekadar gambar — tapi kenangan, cerita, dan momen kecil yang layak diabadikan dengan indah.</p>
+        <p class="about-p">Studio kami dirancang agar kamu merasa nyaman, terinspirasi, dan benar-benar semangat memencet tombol shutter. Dari pencahayaan ambient yang hangat hingga estetika yang dikurasi dengan cermat, semuanya siap untuk foto terbaikmu.</p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feat-icon">🎨</div>
+            <div class="feat-text">
+              <h4>Premium Aesthetic</h4>
+              <p>Setiap sudut dirancang untuk foto indah dengan pencahayaan editorial yang hangat.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feat-icon">📱</div>
+            <div class="feat-text">
+              <h4>Easy Queue System</h4>
+              <p>Daftar online, terima nomor antrian via email, dan nikmati galeri inspirasi sambil menunggu.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feat-icon">🌸</div>
+            <div class="feat-text">
+              <h4>All-Occasion Friendly</h4>
+              <p>Solo, couple, bestie, keluarga — Frame of House untuk semua momen spesialmu.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;font-family:var(--sans);">Our Locations</h3>
+        <div class="locs-grid">
+          <div class="loc-card">
+            <div class="loc-pin">📍</div>
+            <div class="loc-name">Kopikudu</div>
+            <div class="loc-area">Medan Baru, Medan</div>
+          </div>
+          <div class="loc-card">
+            <div class="loc-pin">📍</div>
+            <div class="loc-name">Kinisocialhouse</div>
+            <div class="loc-area">Medan Sunggal, Medan</div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;">
+          <a href="#queue" class="btn btn-primary">📸 Get Your Queue Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ⑥ BOTTOM CTA
+     ============================================================ -->
+<section class="cta-sec" aria-labelledby="cta-heading">
+  <div class="wrap" data-anim>
+    <div class="eyebrow" style="justify-content:center;">Ready?</div>
+    <h2 id="cta-heading" class="cta-h2 font-display">
+      Your photo story<br><em>starts here.</em>
+    </h2>
+    <p class="cta-p">
+      Dapatkan nomor antrianmu, jelajahi inspirasi pose, dan datang ke Frame of House siap untuk menciptakan sesuatu yang indah.
+    </p>
+    <div class="cta-actions">
+      <a href="#queue" class="btn btn-primary btn-lg">📸 Get My Queue Number</a>
+      <a href="#inspirations" class="btn btn-outline btn-lg">Lihat Inspirasi</a>
+    </div>
+  </div>
+</section>
+
+
+</main><!-- /main -->
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <div class="logo" style="margin-bottom:4px;">
+          <div class="logo-mark" style="background:rgba(243,236,231,.1);">FH</div>
+          <div class="logo-text" style="color:var(--text-on-dark);">
+            Frame of House
+            <span class="logo-sub">Self Photo Booth · Medan</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Studio self-photo booth premium di Medan, Indonesia. Menciptakan kenangan indah satu klik dalam satu waktu.
+        </p>
+        <div class="filmstrip" style="color:rgba(243,236,231,.5);margin-top:20px;justify-content:flex-start;">
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:12px;padding:0 8px;letter-spacing:.1em;">Frame of House</span>
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h3 class="footer-h">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#home"         class="footer-link">Home</a></li>
+          <li><a href="#queue"        class="footer-link">Get Queue Number</a></li>
+          <li><a href="#inspirations" class="footer-link">Photo Inspirations</a></li>
+          <li><a href="#testimonials" class="footer-link">Customer Reviews</a></li>
+          <li><a href="#about"        class="footer-link">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Locations -->
+      <div>
+        <h3 class="footer-h">Our Locations</h3>
+        <ul class="footer-links">
+          <li style="margin-bottom:14px;">
+            <strong style="display:block;color:rgba(243,236,231,.7);font-size:14px;margin-bottom:2px;">Kopikudu</strong>
+            <span class="footer-link" style="cursor:default;">Medan Baru, Medan</span>
+          </li>
+          <li>
+            <strong style="display:block;color:rgba(243,236,231,.7);font-size:14px;margin-bottom:2px;">Kinisocialhouse</strong>
+            <span class="footer-link" style="cursor:default;">Medan Sunggal, Medan</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Frame of House. All rights reserved.</p>
+      <p class="footer-tagline">"Your moments, your poses, your photo story."</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     PHOTO DETAIL MODAL
+     ============================================================ -->
+<div id="photo-modal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Detail foto">
+  <div id="modal-box" class="modal-box">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+
+<!-- ============================================================
+     QUEUE STICKY BAR
+     ============================================================ -->
+<div id="sticky-bar" class="sticky-bar" role="complementary" aria-label="Nomor antrian kamu">
+  <div class="sticky-info">
+    <div class="sticky-num font-display" id="sticky-num">—</div>
+    <div>
+      <div class="sticky-name"   id="sticky-name">—</div>
+      <div class="sticky-branch" id="sticky-branch">—</div>
+    </div>
+  </div>
+  <div class="sticky-actions">
+    <button class="sticky-browse" id="sticky-browse">Lihat Inspirasi</button>
+    <button class="sticky-close"  id="sticky-close" aria-label="Tutup">✕</button>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     CANCEL CONFIRMATION MODAL (customer personal)
+     ============================================================ -->
+<div id="ca-cancel-modal" class="ca-modal-bg" style="display:none;" role="alertdialog" aria-modal="true" aria-labelledby="ca-cancel-title">
+  <div class="ca-modal-box">
+    <div class="ca-modal-icon">✕</div>
+    <h3 class="ca-modal-title" id="ca-cancel-title">Batalkan Antrian?</h3>
+    <p class="ca-modal-desc">Antrian kamu akan dibatalkan dan tidak dapat diaktifkan kembali. Apakah kamu yakin?</p>
+    <div class="ca-modal-info" id="ca-cancel-info"></div>
+    <div class="ca-modal-actions">
+      <button class="btn btn-outline btn-sm" id="ca-cancel-no">Tidak, Kembali</button>
+      <button class="btn btn-sm ca-btn-danger" id="ca-cancel-yes">
+        <span class="btn-text">Ya, Batalkan</span>
+        <span class="spin" style="display:none;" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TROUBLE REPORT MODAL (customer personal)
+     ============================================================ -->
+<div id="ca-trouble-modal" class="ca-modal-bg" style="display:none;" role="dialog" aria-modal="true" aria-label="Laporkan Kendala">
+  <div class="ca-modal-box ca-modal-form">
+    <div class="ca-modal-icon ca-icon-warn">⚠</div>
+    <h3 class="ca-modal-title">Laporkan Kendala</h3>
+    <p class="ca-modal-desc" style="margin-bottom:20px;">Alami masalah saat sesi foto? Laporkan di sini agar segera ditangani.</p>
+
+    <div class="ca-modal-info" id="ca-trouble-info" style="margin-bottom:20px;"></div>
+
+    <div class="ca-tf-group">
+      <label class="ca-tf-label" for="ca-tf-category">Kategori Kendala</label>
+      <select id="ca-tf-category" class="ca-tf-select">
+        <option value="">— Pilih kategori —</option>
+        <option>Printer</option>
+        <option>Kamera</option>
+        <option>Kertas</option>
+        <option>Tinta</option>
+        <option>Software/System</option>
+        <option>Lainnya</option>
+      </select>
+      <div class="ca-tf-err" id="ca-cat-err">Pilih kategori kendala.</div>
+    </div>
+
+    <div class="ca-tf-group">
+      <label class="ca-tf-label" for="ca-tf-desc">Deskripsi Kendala</label>
+      <textarea id="ca-tf-desc" class="ca-tf-textarea" placeholder="Ceritakan kendala yang kamu alami…" maxlength="400"></textarea>
+      <div class="ca-tf-err" id="ca-desc-err">Deskripsi wajib diisi.</div>
+    </div>
+
+    <div class="ca-modal-actions">
+      <button class="btn btn-outline btn-sm" id="ca-trouble-cancel">Batal</button>
+      <button class="btn btn-primary btn-sm" id="ca-trouble-submit">
+        <span class="btn-text">Kirim Laporan</span>
+        <span class="spin" style="display:none;" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Scripts — data first, then app -->
+<script src="src/js/data.js"></script>
+<script src="src/js/app.js"></script>
+
+</body>
+</html>
